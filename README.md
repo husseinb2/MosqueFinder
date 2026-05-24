@@ -1,84 +1,116 @@
 # Mosque Finder
 
-A native Android app that shows mosques on a map and lets you keep your own
-private record of each one — prayer times (calculated automatically from the
-mosque's location), Khutbah time, school of thought, facilities, the imam's
-profile, a photo, a YouTube link, and the president's phone number.
+[![Android](https://img.shields.io/badge/Platform-Android-green?logo=android)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-blue?logo=kotlin)](https://kotlinlang.org)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-purple?logo=jetpackcompose)](https://developer.android.com/jetpack/compose)
+[![API](https://img.shields.io/badge/Min_SDK-24-brightgreen)](https://developer.android.com/about/versions/nougat)
+[![License](https://img.shields.io/badge/License-Private-lightgrey)]()
 
-All data is **local and personal to your device**. There is no server, no
-account, and no sync. Nothing you enter ever leaves the phone.
+A native Android app that shows mosques on an interactive map and lets you keep
+a private record of each one — including automatically calculated prayer times,
+Khutbah schedule, school of thought, facilities, and more.
 
-## Tech stack
+**All data stays on your device.** No server, no account, no sync. Nothing you
+enter ever leaves the phone.
 
-- **Kotlin + Jetpack Compose** (Material 3) for the UI
-- **osmdroid** (OpenStreetMap) for the map — **no API key required**
-- **Room** (SQLite) for on-device storage; photos are copied into the app's
-  private files directory
-- A **self-contained prayer-time calculator** (a pure-Kotlin port of the
-  standard PrayTimes astronomical algorithm) — works fully offline, no library
+---
+
+## Features
+
+- **Interactive map** — browse, pan, and zoom anywhere using OpenStreetMap (no API key required)
+- **Add your own mosques** — place a pin on the map and fill in the details
+- **Automatic prayer times** — Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha calculated offline from coordinates
+- **Multiple calculation methods** — MWL, ISNA, Egyptian, Umm al-Qura, Karachi, Tehran, Ja'fari
+- **School of thought** — Hanafi (Asr shadow factor 2) vs. Shafi'i/Maliki/Hanbali (factor 1)
+- **Mosque details** — Khutbah time, ladies' section, madrassah, parking, imam profile, photo, YouTube link, president's phone number
+- **Quick actions** — tap to dial the president or open the YouTube channel
+- **Fully offline** — prayer calculation works without internet; only map tiles need a connection on first view
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Language | Kotlin |
+| UI | Jetpack Compose (Material 3) |
+| Map | osmdroid (OpenStreetMap) |
+| Database | Room (SQLite) |
+| Prayer times | Self-contained PrayTimes algorithm (pure Kotlin) |
+| Build | Gradle 8.7 + AGP 8.5.2 + KSP |
 
 ## Requirements
 
 - Android Studio (Koala / 2024.1 or newer recommended)
 - **JDK 17** (bundled with recent Android Studio versions)
 - Android SDK Platform 34
-- Gradle **8.7** and Android Gradle Plugin **8.5.2** — Gradle is downloaded
-  automatically by the wrapper on first sync
 - A device or emulator running **Android 7.0 (API 24)** or higher
 
-## Open and run
+## Getting Started
 
-1. Unzip the project.
-2. In Android Studio choose **File ▸ Open** and select the `MosqueFinder` folder.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/husseinb2/MosqueFinder.git
+   ```
+2. Open the `MosqueFinder` folder in Android Studio.
 3. Let Gradle sync — it will download all dependencies (first run needs internet).
-4. Press **Run** ▶ on a device or emulator.
+4. Press **Run** on a device or emulator.
 
-> The map needs internet to download map tiles the first time you view an area.
+> The map needs internet to download tiles the first time you view an area.
 > Everything else, including prayer-time calculation, works offline.
 
-## How to use
+## Usage
 
-- The map opens centered on a default location; pan/zoom anywhere.
-- Tap the location button (bottom-left) to center on your current position
-  (grant the location permission when asked).
-- Move the map so the gold pin in the center sits on a mosque, then tap
-  **Add mosque here** to create it and fill in the form.
-- Tap any mosque marker to see its details and today's prayer times.
-- Use the edit (✏️) and delete (🗑️) actions in the detail screen's top bar.
-- In the detail screen, tap the president's number to dial, or the YouTube
-  button to open the channel.
+1. The map opens centered on a default location — pan and zoom anywhere.
+2. Tap the **location button** (bottom-left) to center on your current position (grant the location permission when asked).
+3. Move the map so the gold pin sits on a mosque, then tap **Add mosque here**.
+4. Fill in the form and save.
+5. Tap any mosque marker to see its details and today's prayer times.
+6. Use the edit and delete actions in the detail screen's top bar.
 
-## Prayer-time settings
+## Prayer Time Settings
 
-Each mosque stores its own **calculation method** (Muslim World League, ISNA,
-Egyptian, Umm al-Qura, Karachi, Tehran, Ja'fari) and **school of thought**.
-Hanafi uses the Asr shadow factor of 2; the others use 1. Times are computed
-from the mosque's coordinates and your device's current time zone.
+Each mosque stores its own calculation method and school of thought:
 
-## Notes and possible extensions
+| Method | Fajr Angle | Isha Angle |
+|--------|-----------|-----------|
+| Muslim World League | 18.0 | 17.0 |
+| ISNA | 15.0 | 15.0 |
+| Egyptian General Authority | 19.5 | 17.5 |
+| Umm al-Qura, Makkah | 18.5 | 90 min after Maghrib |
+| Karachi | 18.0 | 18.0 |
+| Tehran | 17.7 | 14.0 |
+| Ja'fari | 16.0 | 14.0 |
 
-- **Data lifetime:** because storage is local, data is lost if the app is
-  uninstalled or its data is cleared. Android's automatic backup is enabled in
-  the manifest, which can restore data on reinstall on supported devices. A
-  natural next feature is a manual **export/import** to a JSON file the user
-  can save.
-- **Auto-discovering mosques:** this version is "add your own pins." You could
-  query the OpenStreetMap **Overpass API** for `amenity=place_of_worship` +
-  `religion=muslim` to pre-populate nearby mosques, then let the user attach
-  their personal details to those pins. The personal data would still stay
-  local — only the pin coordinates would come from outside.
-- **Per-mosque manual time override:** prayer times are calculated. If a mosque
-  announces a fixed Iqamah time that differs, you could add optional manual
-  override fields.
+Times are computed from the mosque's coordinates and your device's current time zone.
 
-## Project layout
+## Project Structure
 
 ```
 app/src/main/java/com/example/mosquefinder/
-  MainActivity.kt          screen-state navigation + photo picker
-  MosqueApp.kt             osmdroid initialization
-  data/                    Room entity, DAO, database, repository
-  prayer/PrayerTimes.kt    offline prayer-time calculator
-  ui/                      MapScreen, MosqueFormScreen, MosqueDetailScreen,
-                           MosqueViewModel, theme/
+  MainActivity.kt            Screen navigation + photo picker
+  MosqueApp.kt               osmdroid initialization
+  data/
+    Mosque.kt                 Room entity + enums
+    MosqueDao.kt              Database queries
+    MosqueDatabase.kt         Room database
+    MosqueRepository.kt       Data access layer
+    Converters.kt             Room type converters
+  prayer/
+    PrayerTimes.kt            Offline prayer-time calculator
+  ui/
+    MapScreen.kt              Main map view
+    MosqueFormScreen.kt       Add/edit mosque form
+    MosqueDetailScreen.kt     Mosque details + prayer times
+    MosqueViewModel.kt        UI state management
+    theme/                    Material 3 theme, colors, typography
 ```
+
+## Future Ideas
+
+- **Export/Import** — save and restore mosque data as JSON
+- **Auto-discover mosques** — query OpenStreetMap Overpass API for nearby mosques
+- **Manual time overrides** — override calculated times with fixed Iqamah times
+- **Notifications** — prayer time reminders / adhan alerts
+
+## License
+
+This project is private. All rights reserved.
