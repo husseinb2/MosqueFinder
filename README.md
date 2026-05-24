@@ -17,26 +17,21 @@ enter ever leaves the phone.
 
 ## Screenshots
 
-<!-- Replace the placeholder comments below with actual screenshot paths -->
-<!-- To add a screenshot: place the image in the screenshots/ folder, then update the src -->
-
 <p align="center">
-  <img src="screenshots/map_screen.png" alt="Map Screen" width="250" />
+  <img src="screenshots/map_screen.svg" alt="Map Screen" width="230" />
   &nbsp;&nbsp;
-  <img src="screenshots/add_mosque.png" alt="Add Mosque" width="250" />
+  <img src="screenshots/add_mosque.svg" alt="Add Mosque" width="230" />
   &nbsp;&nbsp;
-  <img src="screenshots/mosque_detail.png" alt="Mosque Detail" width="250" />
+  <img src="screenshots/mosque_detail.svg" alt="Mosque Detail" width="230" />
 </p>
 
 <p align="center">
   <em>Map view</em>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <em>Add / Edit mosque</em>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <em>Mosque details & prayer times</em>
 </p>
-
-> **Note:** Screenshots are placeholders. To add your own, place images in the `screenshots/` folder and name them `map_screen.png`, `add_mosque.png`, and `mosque_detail.png`.
 
 ---
 

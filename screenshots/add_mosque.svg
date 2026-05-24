@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640">
+  <rect width="360" height="640" rx="20" fill="#fafafa"/>
+  <!-- Status bar -->
+  <rect width="360" height="24" fill="#1a1a2e"/>
+  <!-- Top app bar -->
+  <rect y="24" width="360" height="56" fill="#2d6a4f"/>
+  <text x="50" y="58" fill="white" font-family="sans-serif" font-size="12">&lt;</text>
+  <polygon points="30,52 42,46 42,58" fill="white"/>
+  <text x="180" y="58" text-anchor="middle" fill="white" font-family="sans-serif" font-size="20" font-weight="bold">Add mosque</text>
+  <!-- Content area -->
+  <rect y="80" width="360" height="560" fill="#fafafa"/>
+  <!-- Location label -->
+  <text x="24" y="110" fill="#2d6a4f" font-family="sans-serif" font-size="13">Location: -26.20540, 28.04970</text>
+  <!-- Mosque name field -->
+  <rect x="20" y="124" width="320" height="52" rx="8" fill="white" stroke="#c0c0c0" stroke-width="1.5"/>
+  <text x="32" y="120" fill="#2d6a4f" font-family="sans-serif" font-size="11" font-weight="bold">Mosque name *</text>
+  <text x="32" y="156" fill="#333" font-family="sans-serif" font-size="15">Masjid al-Noor</text>
+  <!-- School of thought dropdown -->
+  <rect x="20" y="190" width="320" height="52" rx="8" fill="white" stroke="#c0c0c0" stroke-width="1.5"/>
+  <text x="32" y="186" fill="#2d6a4f" font-family="sans-serif" font-size="11" font-weight="bold">School of thought</text>
+  <text x="32" y="222" fill="#333" font-family="sans-serif" font-size="15">Hanafi</text>
+  <polygon points="320,212 328,212 324,220" fill="#888"/>
+  <!-- Calculation method dropdown -->
+  <rect x="20" y="256" width="320" height="52" rx="8" fill="white" stroke="#c0c0c0" stroke-width="1.5"/>
+  <text x="32" y="252" fill="#2d6a4f" font-family="sans-serif" font-size="11" font-weight="bold">Prayer time calculation</text>
+  <text x="32" y="288" fill="#333" font-family="sans-serif" font-size="15">Muslim World League</text>
+  <polygon points="320,278 328,278 324,286" fill="#888"/>
+  <!-- Khutbah time -->
+  <rect x="20" y="322" width="320" height="52" rx="8" fill="white" stroke="#c0c0c0" stroke-width="1.5"/>
+  <text x="32" y="318" fill="#2d6a4f" font-family="sans-serif" font-size="11" font-weight="bold">Khutbah / Jumu'ah time</text>
+  <text x="32" y="354" fill="#333" font-family="sans-serif" font-size="15">13:15</text>
+  <!-- Divider -->
+  <line x1="20" y1="390" x2="340" y2="390" stroke="#e0e0e0" stroke-width="1"/>
+  <!-- Toggle rows -->
+  <text x="24" y="418" fill="#333" font-family="sans-serif" font-size="15">Ladies' section</text>
+  <rect x="290" y="402" width="44" height="24" rx="12" fill="#2d6a4f"/>
+  <circle cx="322" cy="414" r="10" fill="white"/>
+  <text x="24" y="454" fill="#333" font-family="sans-serif" font-size="15">Madrassah</text>
+  <rect x="290" y="438" width="44" height="24" rx="12" fill="#ccc"/>
+  <circle cx="302" cy="450" r="10" fill="white"/>
+  <text x="24" y="490" fill="#333" font-family="sans-serif" font-size="15">Parking available</text>
+  <rect x="290" y="474" width="44" height="24" rx="12" fill="#2d6a4f"/>
+  <circle cx="322" cy="486" r="10" fill="white"/>
+  <!-- Divider -->
+  <line x1="20" y1="510" x2="340" y2="510" stroke="#e0e0e0" stroke-width="1"/>
+  <!-- Photo button -->
+  <rect x="20" y="524" width="320" height="44" rx="22" fill="white" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="180" y="551" text-anchor="middle" fill="#2d6a4f" font-family="sans-serif" font-size="14">Add a photo of the mosque</text>
+  <!-- Save button -->
+  <rect x="20" y="582" width="320" height="44" rx="22" fill="#2d6a4f"/>
+  <text x="180" y="609" text-anchor="middle" fill="white" font-family="sans-serif" font-size="15" font-weight="bold">Save mosque</text>
+  <!-- Navigation bar -->
+  <rect y="620" width="360" height="20" fill="#1a1a2e"/>
+</svg>
