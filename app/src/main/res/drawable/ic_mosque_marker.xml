@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="48dp"
+    android:viewportWidth="36"
+    android:viewportHeight="48">
+
+    <!-- Pin body -->
+    <path
+        android:fillColor="#0F6E56"
+        android:pathData="M18,0 C8.06,0 0,8.06 0,18 C0,31.5 18,48 18,48 C18,48 36,31.5 36,18 C36,8.06 27.94,0 18,0 Z" />
+
+    <!-- Dome -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,21 A7,7 0 0,1 25,21 Z" />
+    <!-- Prayer hall base -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,21 h14 v6 h-14 Z" />
+    <!-- Left minaret -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6.5,13 h2.2 v14 h-2.2 Z" />
+    <!-- Right minaret -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27.3,13 h2.2 v14 h-2.2 Z" />
+</vector>
